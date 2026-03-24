@@ -21,5 +21,6 @@ namespace IshbulatovLanguage
         public Nullable<int> ClientServiceID { get; set; }
     
         public virtual Product Product { get; set; }
+        public virtual ClientService ClientService { get; set; }
     }
 }

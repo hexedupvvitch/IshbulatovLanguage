@@ -70,5 +70,31 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Grid.Column="2">
+            <TextBlock Text="Выводить по" FontSize="15"></TextBlock>
+            <ComboBox Height="25" Name="ComboFilter" SelectionChanged="ComboFilter_SelectionChanged"
+  FontSize="15" Width="70" Margin="5">
+                <TextBlock>10</TextBlock>
+                <TextBlock>50</TextBlock>
+                <TextBlock>200</TextBlock>
+                <TextBlock>Все</TextBlock>
+                </ComboBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock FontSize="15" Name="TBProductCountRecords"></TextBlock>
+                <TextBlock Text=" из " FontSize="15"></TextBlock>
+                <TextBlock FontSize="15" Name="TBProductCountMaxRecords"></TextBlock>
+                <Button Name="LeftDirButton" Content="&lt;" Width="20" Height="30" Click="LeftDirButton_Click"></Button>
+                <ListBox FontSize="20" Name="PageListBox" MouseUp="PageListBox_MouseUp">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                </ListBox>
+
+                <Button Name="RightDirButton" Content="&gt;" Width="20" Height="30" Click="RightDirButton_Click"></Button>
+            </StackPanel>
+        </StackPanel>
     </Grid>
 </Page>

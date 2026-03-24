@@ -25,6 +25,8 @@
         <AssociationConnector Association="IshbulatovLanguageModel.FK_ServicePhoto_Service" ManuallyRouted="false" />
         <AssociationConnector Association="IshbulatovLanguageModel.AttachedProduct" ManuallyRouted="false" />
         <AssociationConnector Association="IshbulatovLanguageModel.TagOfClient" ManuallyRouted="false" />
+        <AssociationConnector Association="IshbulatovLanguageModel.FK_DocumentByService_ClientService" />
+        <AssociationConnector Association="IshbulatovLanguageModel.FK_ProductSale_ClientService" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
