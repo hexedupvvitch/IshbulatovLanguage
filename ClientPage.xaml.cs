@@ -38,10 +38,30 @@ namespace IshbulatovLanguage
             UpdateProducts();
         }
 
+       
+
         private void UpdateProducts()
         {
             TableList = IshbulatovLanguageEntities2.GetContext().Client.ToList();
             ChangePage(0, 0); // Сбрасываем на первую страницу
+            if (ComboGender.SelectedIndex == 1)
+                TableList = TableList.Where(p => p.GenderCode == "м").ToList();
+            if (ComboGender.SelectedIndex == 2)
+                TableList = TableList.Where(p => p.GenderCode == "м").ToList();
+            string CleanPhoneNumber(string Phone)
+            {
+                return Phone.Replace("(", "").Replace(")", "").Replace("-", "").Replace(" ", "");
+            }
+            TableList = TableList.Where(p => p.LastName.ToLower().Contains(TBoxSearch.Text.ToLower()) || p.FirstName.ToLower().Contains(TBoxSearch.Text.ToLower()) || p.Patronymic.ToLower().Contains(TBoxSearch.Text.ToLower()) ||
+            CleanPhoneNumber(p.Phone).Contains(CleanPhoneNumber(TBoxSearch.Text)) ||
+            p.Email.ToLower().Contains(TBoxSearch.Text.ToLower())).ToList();
+
+            if (ComboSort.SelectedIndex == 1)
+                TableList = TableList.OrderBy(p => p.LastName).ToList();
+            if (ComboSort.SelectedIndex == 2)
+                TableList = TableList.OrderByDescending(p => DateTime.TryParse(p.VisitDate, out var date) ? date : DateTime.MinValue).ToList();
+            if (ComboSort.SelectedIndex == 3)
+                TableList = TableList.OrderByDescending(p => p.VisitCount).ToList();
             var sum = IshbulatovLanguageEntities2.GetContext().Client.ToList(); TBProductCountRecords.Text = TableList.Count().ToString();
             TBProductCountMaxRecords.Text = "" + sum.Count();
             ClientListView.ItemsSource = TableList;
@@ -136,6 +156,38 @@ namespace IshbulatovLanguage
                 ClientListView.ItemsSource = currentPageList; // Затем устанавливаем новый источник
             }
         }
+
+        private void DeleteBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var currentService = (sender as Button).DataContext as Client;
+
+            var currentClientServices = IshbulatovLanguageEntities2.GetContext().ClientService.ToList();
+            currentClientServices = currentClientServices.Where(p => p.ClientID == currentService.ID).ToList();
+
+            if (currentClientServices.Count() != 0)
+                MessageBox.Show("Невозможно выполнить удаление, так как существует запись этого клиента!", "внимание");
+            else
+            {
+                if (MessageBox.Show("Вы точно хотите выполнить удаление?", "Внимание!",
+                   MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        IshbulatovLanguageEntities2.GetContext().Client.Remove(currentService);
+                        IshbulatovLanguageEntities2.GetContext().SaveChanges();
+
+                        ClientListView.ItemsSource = IshbulatovLanguageEntities2.GetContext().Client.ToList();
+
+                        UpdateProducts();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message.ToString());
+                    }
+                }
+            }
+        }
+
         private void LeftDirButton_Click(object sender, RoutedEventArgs e)
         {
             ChangePage(1, null);
@@ -169,6 +221,28 @@ namespace IshbulatovLanguage
         private void TBoxSearch_TextChanged(object sender, TextChangedEventArgs e)
         {
             UpdateProducts();
+        }
+        private void Addbtn_Click(object sender, RoutedEventArgs e)
+        {
+            Manager.MainFrame.Navigate(new AddEditPage(null));
+            UpdateProducts();
+        }
+
+        private void EditBtn_Click(object sender, RoutedEventArgs e)
+        {
+
+            Manager.MainFrame.Navigate(new AddEditPage((sender as Button).DataContext as Client));
+            UpdateProducts();
+        }
+
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                IshbulatovLanguageEntities2.GetContext().ChangeTracker.Entries().ToList().ForEach(x => x.Reload());
+                UpdateProducts();
+
+            }
         }
 
     }

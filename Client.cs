@@ -11,7 +11,8 @@ namespace IshbulatovLanguage
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.Linq;
+
     public partial class Client
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -56,6 +57,26 @@ namespace IshbulatovLanguage
                 }
                 else
                     return "";
+            }
+        }
+        public string VisitDate
+        {
+            get
+            {
+                if (this.VisitCount == 0)
+                    return "Нет";
+                else
+                {
+                    return ClientService.Max(p => p.StartTime).ToShortDateString();
+                }
+            }
+        }
+        public int VisitCount
+        {
+            get
+            {
+                var datelist = ClientService.Where(p => p.ClientID == this.ID).ToList();
+                return datelist.Count;
             }
         }
 
