@@ -47,7 +47,7 @@ namespace IshbulatovLanguage
             if (ComboGender.SelectedIndex == 1)
                 TableList = TableList.Where(p => p.GenderCode == "м").ToList();
             if (ComboGender.SelectedIndex == 2)
-                TableList = TableList.Where(p => p.GenderCode == "м").ToList();
+                TableList = TableList.Where(p => p.GenderCode == "ж").ToList();
             string CleanPhoneNumber(string Phone)
             {
                 return Phone.Replace("(", "").Replace(")", "").Replace("-", "").Replace(" ", "");
@@ -57,7 +57,7 @@ namespace IshbulatovLanguage
             p.Email.ToLower().Contains(TBoxSearch.Text.ToLower())).ToList();
 
             if (ComboSort.SelectedIndex == 1)
-                TableList = TableList.OrderBy(p => p.LastName).ToList();
+                TableList = TableList.OrderBy(p => p.FirstName).ToList();
             if (ComboSort.SelectedIndex == 2)
                 TableList = TableList.OrderByDescending(p => DateTime.TryParse(p.VisitDate, out var date) ? date : DateTime.MinValue).ToList();
             if (ComboSort.SelectedIndex == 3)
@@ -200,7 +200,7 @@ namespace IshbulatovLanguage
 
         private void RightDirButton_Click(object sender, RoutedEventArgs e)
         {
-            ChangePage(1, null);
+            ChangePage(2, null);
         }
 
         private void ComboFilter_SelectionChanged(object sender, SelectionChangedEventArgs e)

@@ -108,8 +108,7 @@ namespace IshbulatovLanguage
                 errors.AppendLine("Укажите Email!");
             else
             {
-                string pattern = @"^[^@\s]+@[^@\s]+\.[a-zA-Z]{2,}$";
-                if (!Regex.IsMatch(currentPeople.Email, pattern))
+                if (!Regex.IsMatch(currentPeople.Email, @"^[^@\s]+@[^@\s]+\.[a-zA-Z][а-яА-Я]{2,}$"))
                     errors.AppendLine("Укажите правильный Email!");
 
             }
@@ -125,7 +124,7 @@ namespace IshbulatovLanguage
                 string cleanedNumber = Regex.Replace(currentPeople.Phone, @"[^\d+]", "");
                 currentPeople.Phone = cleanedNumber; // Сохраняем очищенный номер
 
-                if (!Regex.IsMatch(cleanedNumber, @"^(\+7|7|8)?[\d]{10}$"))
+                if (!Regex.IsMatch(cleanedNumber, @"^[a-zA-Zа-яА-ЯёЁ]?[\d]{11}$"))
                 {
                     errors.AppendLine("Укажите корректный телефон клиента");
                 }

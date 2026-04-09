@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:IshbulatovLanguage"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="AddEditPage">
+      Title="AddEditPage" FontFamily="Comic Sans MS">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -53,7 +53,7 @@
                 <Binding Path="PhotoPath">
                     <Binding.TargetNullValue>
                         <ImageSource>
-                            pngs/school_logo.png
+                            whereuat/school_logo.png
                         </ImageSource>
                     </Binding.TargetNullValue>
                 </Binding>

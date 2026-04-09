@@ -15,6 +15,7 @@ namespace IshbulatovLanguage
     
     public partial class IshbulatovLanguageEntities2 : DbContext
     {
+
         public static IshbulatovLanguageEntities2 _context;
 
         public static IshbulatovLanguageEntities2 GetContext()
@@ -23,8 +24,13 @@ namespace IshbulatovLanguage
             {
                 _context = new IshbulatovLanguageEntities2();
             }
+
             return _context;
         }
+
+        
+
+
 
         public IshbulatovLanguageEntities2()
             : base("name=IshbulatovLanguageEntities2")
